@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+﻿import React, { useEffect, useState, useRef } from "react";
 
 /* ═══════════════════════════════════════════ DATA ═══ */
 const skills = {
@@ -15,7 +15,7 @@ const experiences = [
   {
     role: "Internship Engineer",
     company: "PT Pelabuhan Indonesia (Pelindo)",
-    period: "Okt 2024 – Mei 2025",
+    period: "Okt 2024 � Mei 2025",
     items: [
       "Maintenance & repair alat berat industri: RTG, Container Crane, Terminal Truck",
       "Troubleshooting electrical & control systems pada peralatan pelabuhan",
@@ -25,7 +25,7 @@ const experiences = [
   {
     role: "Academic & Freelance Projects",
     company: "Self-directed / Bisnis Mandiri",
-    period: "2024 – 2025",
+    period: "2024 � 2025",
     items: [
       "IoT monitoring & inventory system: ESP32, barcode scanner, Google Sheets, Telegram Bot",
       "Control panel design & electrical installation untuk automation prototype",
@@ -37,7 +37,7 @@ const experiences = [
 const projects = [
   { number: "01", icon: "📦", title: "IoT Inventory Monitoring System", desc: "Sistem monitoring inventaris real-time berbasis ESP32 dengan barcode scanner. Data tersinkron otomatis ke Google Sheets dan notifikasi dikirim via Telegram Bot setiap ada perubahan stok.", tags: ["ESP32", "Barcode Scanner", "Google Sheets", "Telegram Bot", "WebServer"] },
   { number: "02", icon: "⚡", title: "Industrial Control Panel Design", desc: "Perancangan & implementasi panel kontrol industri lengkap: PLC Siemens, full wiring diagram, power distribution, dan electrical installation hingga pengujian sistem otomasi.", tags: ["PLC Siemens", "Control Panel", "Wiring", "HMI", "Automation"] },
-  { number: "03", icon: "🖥️", title: "Automation Web Server Dashboard", desc: "Dashboard monitoring berbasis web di-host langsung di ESP8266. Live sensor data divisualisasikan tanpa server eksternal — semua embedded dalam mikrokontroler.", tags: ["ESP8266", "Embedded WebServer", "Live Sensor", "HTTP API", "Real-time"] },
+  { number: "03", icon: "🖥️", title: "Automation Web Server Dashboard", desc: "Dashboard monitoring berbasis web di-host langsung di ESP8266. Live sensor data divisualisasikan tanpa server eksternal � semua embedded dalam mikrokontroler.", tags: ["ESP8266", "Embedded WebServer", "Live Sensor", "HTTP API", "Real-time"] },
 ];
 
 const secFindings = [
@@ -45,14 +45,14 @@ const secFindings = [
     icon: "📡",
     label: "RF / Wireless Security",
     title: "Keyless Remote Signal Jamming",
-    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 — menyebabkan remote tidak berfungsi.",
+    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 � menyebabkan remote tidak berfungsi.",
     tags: ["ESP32 + CC1101", "433MHz RF", "Signal Jamming", "Keyless Entry", "Physical Layer"],
     status: "Research Finding",
   },
   {
     icon: "🔐",
     label: "Web / Network Security",
-    title: "Database Port Exposure — uho.ac.id",
+    title: "Database Port Exposure � uho.ac.id",
     body: "Menemukan exposed database port dan potensi SQL Injection pada infrastruktur web uho.ac.id melalui reconnaissance Nmap, pengujian query injection, dan validasi dengan Ncat. Bersifat responsible disclosure.",
     tags: ["Nmap", "SQL Injection", "Ncat", "Port Scanning", "Network Recon"],
     status: "Responsible Disclosure",
@@ -194,7 +194,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .t-company{font-family:var(--mono);font-size:.78rem;color:var(--text2);margin-bottom:1rem}
 .t-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
 .t-list li{color:var(--text2);font-size:.88rem;line-height:1.65;padding-left:1.2rem;position:relative}
-.t-list li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+.t-list li::before{content:'�';position:absolute;left:0;color:var(--accent);font-weight:700}
 
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
 .p-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2rem;backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr);transform-style:preserve-3d;cursor:default}
@@ -356,16 +356,16 @@ export default function Portfolio() {
         <div className="hero-orb hero-orb-a" /><div className="hero-orb hero-orb-b" /><div className="hero-orb hero-orb-c" />
         <div className="hero-inner">
           <div className="hero-badge"><span className="hero-badge-dot" /> Available for Opportunities</div>
-          <h1 className="hero-name"><span className="glitch-wrapper" data-text="Muhammad">Muhammad</span><br /><span className="highlight">Fauzan</span> Suahrman</h1>
+          <h1 className="hero-name"><span className="glitch-wrapper" data-text="Muhammad">Muhammad</span><br /><span className="highlight">Fauzan</span> Suharman</h1>
           <p className="hero-tagline"><span className="cmd">$</span>{typed}<span className="cursor">_</span></p>
-          <p className="hero-desc">D3 Teknik Otomasi Sistem Permesinan · Politeknik ATI Makassar · GPA 3.52/4.0. Berpengalaman dalam PLC, IoT integration, embedded systems, dan security research.</p>
+          <p className="hero-desc">D3 Teknik Otomasi Sistem Permesinan � Politeknik ATI Makassar � GPA 3.52/4.0. Berpengalaman dalam PLC, IoT integration, embedded systems, dan security research.</p>
           <div className="hero-cta">
             <a href="#contact" className="btn-primary">↗ Hire Me</a>
             <a href="#projects" className="btn-outline">View Projects</a>
             <a href="#security" className="btn-red">🔐 Security Research</a>
           </div>
           <div className="hero-pills">
-            {[{ icon: "📍", text: "Kendari, Sulawesi Tenggara" }, { icon: "🎓", text: "D3 Otomasi – ATI Makassar" }, { icon: "🏆", text: "BNSP Certified" }, { icon: "🔐", text: "Ethical Pentester" }].map(p => (
+            {[{ icon: "📍", text: "Kendari, Sulawesi Tenggara" }, { icon: "🎓", text: "D3 Otomasi � ATI Makassar" }, { icon: "🏆", text: "BNSP Certified" }, { icon: "🔐", text: "Ethical Pentester" }].map(p => (
               <span key={p.text} className="hero-pill">{p.icon} {p.text}</span>
             ))}
           </div>
@@ -374,12 +374,12 @@ export default function Portfolio() {
 
       <div style={{ background: 'var(--bg)' }}>
         <div id="about" className="sw">
-          <div className="reveal"><p className="section-label">about me</p><h2 className="section-title">Engineer · Builder · Problem Solver</h2></div>
+          <div className="reveal"><p className="section-label">about me</p><h2 className="section-title">Engineer � Builder � Problem Solver</h2></div>
           <div className="about-grid">
             <div className="about-text reveal-left">
               <p>Lulusan D3 Teknik Otomasi Sistem Permesinan dari Politeknik ATI Makassar dengan IPK 3.52/4.0. Fondasi kuat dalam electrical systems, control panel design, dan PLC.</p>
-              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance alat berat: RTG, Container Crane, Terminal Truck — serta pengujian sistem otomasi industri.</p>
-              <p>Selain automation, aktif di security research — menemukan vulnerabilitas RF keyless dan web infrastructure dengan pendekatan ethical &amp; responsible disclosure.</p>
+              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance alat berat: RTG, Container Crane, Terminal Truck � serta pengujian sistem otomasi industri.</p>
+              <p>Selain automation, aktif di security research � menemukan vulnerabilitas RF keyless dan web infrastructure dengan pendekatan ethical &amp; responsible disclosure.</p>
               <div className="about-stats">
                 {[{ raw: "3.52", label: "GPA / 4.0" }, { raw: "7+", label: "Months Internship" }, { raw: "10+", label: "IoT Projects" }, { raw: "2", label: "Certifications" }].map(s => (
                   <div className="stat-card" key={s.label}><div className="stat-value">{s.raw}</div><div className="stat-label">{s.label}</div></div>
@@ -445,7 +445,7 @@ export default function Portfolio() {
             ))}
           </div>
           <div className="sec-skills reveal"><p className="sec-skill-title">Security Toolset</p><div className="skill-tags">{secSkills.map((t, i) => <span key={t} className="skill-tag" style={{ borderColor: 'rgba(255,68,102,.22)', color: '#ff6680', background: 'rgba(255,68,102,.07)', animationDelay: `${i * 60}ms` }}>{t}</span>)}</div></div>
-          <div className="disclosure-box reveal"><span className="disclosure-icon">⚠️</span><div className="disclosure-text"><strong>Disclaimer — Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait.</div></div>
+          <div className="disclosure-box reveal"><span className="disclosure-icon">⚠️</span><div className="disclosure-text"><strong>Disclaimer � Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait.</div></div>
         </div>
       </div>
 
@@ -460,9 +460,10 @@ export default function Portfolio() {
       </div>
 
       <footer className="footer">
-        <p className="footer-copy">© 2025 <span>Muhammad Fauzan Suahrman</span> · Automation &amp; Security Engineer</p>
+        <p className="footer-copy">� 2025 <span>Muhammad Fauzan Suharman</span> � Automation &amp; Security Engineer</p>
         <a href="#hero" className="footer-back">↑ back to top</a>
       </footer>
     </>
   );
 }
+

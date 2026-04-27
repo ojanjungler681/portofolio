@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Fauzan Suahrman — Automation & Security Engineer</title>
-  <meta name="description" content="Portfolio Muhammad Fauzan Suahrman — Automation Engineer, Embedded Systems, IoT, Ethical Pentesting. Kendari, Sulawesi Tenggara." />
+  <title>Muhammad Fauzan Suharman � Automation & Security Engineer</title>
+  <meta name="description" content="Portfolio Muhammad Fauzan Suharman � Automation Engineer, Embedded Systems, IoT, Ethical Pentesting. Kendari, Sulawesi Tenggara." />
   <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
   <style>*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0a0f;overflow-x:hidden}</style>
 </head>
 <body>
@@ -29,14 +30,31 @@ const STYLES = `
   --mono:'Space Mono',monospace;--disp:'Syne',sans-serif;
   --r:14px;--tr:.35s cubic-bezier(.4,0,.2,1);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto} /* Lenis needs auto */
 body{background:var(--bg);color:var(--text);font-family:var(--disp);overflow-x:hidden;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   opacity:.024;pointer-events:none;z-index:9999}
-::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:3px}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:4px}
+
+/* Lenis recommended CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
 
 /* ── KEYFRAMES ── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -161,7 +179,7 @@ body::before{content:'';position:fixed;inset:0;
 .t-company{font-family:var(--mono);font-size:.78rem;color:var(--text2);margin-bottom:1rem}
 .t-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
 .t-list li{color:var(--text2);font-size:.88rem;line-height:1.65;padding-left:1.2rem;position:relative}
-.t-list li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+.t-list li::before{content:'�';position:absolute;left:0;color:var(--accent);font-weight:700}
 
 /* ── PROJECTS ── */
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
@@ -229,6 +247,65 @@ body::before{content:'';position:fixed;inset:0;
 /* ── HERO PILLS ── */
 .hero-pills{display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;animation:fadeUp .6s .65s ease both}
 .hero-pill{font-family:var(--mono);font-size:.71rem;color:var(--text2);display:flex;align-items:center;gap:.4rem}
+
+/* ── BACKGROUND MUSIC ── */
+.music-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--accent);
+  transition: all var(--tr);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+.music-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--glow);
+  transform: scale(1.05);
+}
+.music-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.music-btn.playing {
+  animation: pulse-ring 2s infinite;
+}
+.music-bars {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  align-items: flex-end;
+}
+.music-bar {
+  width: 3px;
+  background-color: currentColor;
+  border-radius: 1px;
+  animation: equalize 1s infinite;
+}
+.music-bar:nth-child(1) { animation-duration: 0.9s; }
+.music-bar:nth-child(2) { animation-duration: 1.2s; }
+.music-bar:nth-child(3) { animation-duration: 0.8s; }
+@keyframes equalize {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.music-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998; /* Di bawah tombol musik, tapi di atas elemen lain */
+  opacity: 0; /* Transparan */
+}
 
 /* responsive */
 @media(max-width:768px){
@@ -379,6 +456,93 @@ function TiltCard({ children, className, style, ...rest }) {
   );
 }
 
+/* ═══════════════════════════════════════ BACKGROUND MUSIC ════ */
+function BackgroundMusic() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    // Inisialisasi audio
+    audioRef.current = new Audio('musik.mp3');
+    audioRef.current.loop = true;
+    audioRef.current.volume = 0.5; // Set default volume
+
+    // Cleanup saat komponen unmount
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const playMusic = () => {
+    if (audioRef.current) {
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch(err => {
+        console.warn("Autoplay blocked or failed:", err);
+        setIsPlaying(false);
+      });
+    }
+  };
+
+  const toggleMusic = (e) => {
+    if (e) e.stopPropagation(); // Mencegah trigger overlay
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      playMusic();
+    }
+    setHasInteracted(true);
+  };
+
+  // Fungsi untuk menangani interaksi pertama di seluruh dokumen
+  const handleFirstInteraction = () => {
+    if (!hasInteracted) {
+      setHasInteracted(true);
+      playMusic();
+    }
+  };
+
+  return (
+    <>
+      {/* Overlay transparan untuk menangkap klik pertama */}
+      {!hasInteracted && (
+        <div 
+          className="music-overlay" 
+          onClick={handleFirstInteraction}
+          title="Click anywhere to interact"
+        />
+      )}
+
+      {/* Tombol kontrol musik */}
+      <button 
+        className={`music-btn ${isPlaying ? 'playing' : ''}`} 
+        onClick={toggleMusic}
+        aria-label={isPlaying ? "Pause background music" : "Play background music"}
+        title={isPlaying ? "Pause Music" : "Play Music"}
+      >
+        {isPlaying ? (
+          <div className="music-bars">
+            <div className="music-bar"></div>
+            <div className="music-bar"></div>
+            <div className="music-bar"></div>
+          </div>
+        ) : (
+          <svg viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        )}
+      </button>
+    </>
+  );
+}
+
 /* ═══════════════════════════════════════ DATA ════════════════ */
 const skills = {
   "Microcontrollers": ["Arduino Uno/Mega", "ESP32", "ESP8266"],
@@ -394,7 +558,7 @@ const experiences = [
   {
     role: "Internship Engineer",
     company: "PT Pelabuhan Indonesia (Pelindo)",
-    period: "Okt 2024 – Mei 2025",
+    period: "Okt 2024 � Mei 2025",
     items: [
       "Maintenance & repair alat berat industri: RTG, Container Crane, Terminal Truck",
       "Troubleshooting electrical & control systems pada peralatan pelabuhan skala besar",
@@ -404,7 +568,7 @@ const experiences = [
   {
     role: "Academic & Freelance Projects",
     company: "Self-directed / Bisnis Mandiri",
-    period: "2024 – 2025",
+    period: "2024 � 2025",
     items: [
       "IoT monitoring & inventory system: ESP32, barcode scanner, Google Sheets, Telegram Bot",
       "Control panel design & electrical installation untuk automation prototype",
@@ -416,7 +580,7 @@ const experiences = [
 const projects = [
   { number: "01", icon: "📦", title: "IoT Inventory Monitoring System", desc: "Sistem monitoring inventaris real-time berbasis ESP32 dengan barcode scanner. Data tersinkron otomatis ke Google Sheets dan notifikasi dikirim via Telegram Bot setiap ada perubahan stok.", tags: ["ESP32", "Barcode Scanner", "Google Sheets", "Telegram Bot", "WebServer"] },
   { number: "02", icon: "⚡", title: "Industrial Control Panel Design", desc: "Perancangan & implementasi panel kontrol industri lengkap: PLC Siemens, full wiring diagram, power distribution, dan electrical installation hingga pengujian sistem otomasi.", tags: ["PLC Siemens", "Control Panel", "Wiring", "HMI", "Automation"] },
-  { number: "03", icon: "🖥️", title: "Automation Web Server Dashboard", desc: "Dashboard monitoring berbasis web di-host langsung di ESP8266. Live sensor data divisualisasikan tanpa server eksternal — semua embedded dalam mikrokontroler.", tags: ["ESP8266", "Embedded WebServer", "Live Sensor", "HTTP API", "Real-time"] },
+  { number: "03", icon: "🖥️", title: "Automation Web Server Dashboard", desc: "Dashboard monitoring berbasis web di-host langsung di ESP8266. Live sensor data divisualisasikan tanpa server eksternal � semua embedded dalam mikrokontroler.", tags: ["ESP8266", "Embedded WebServer", "Live Sensor", "HTTP API", "Real-time"] },
 ];
 
 const secFindings = [
@@ -424,14 +588,14 @@ const secFindings = [
     icon: "📡",
     label: "RF / Wireless Security",
     title: "Keyless Remote Signal Jamming",
-    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 — menyebabkan remote tidak berfungsi dan sistem kunci tidak merespons.",
+    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 � menyebabkan remote tidak berfungsi dan sistem kunci tidak merespons.",
     tags: ["ESP32 + CC1101", "433MHz RF", "Signal Jamming", "Keyless Entry", "Physical Layer"],
     status: "Research Finding",
   },
   {
     icon: "🔐",
     label: "Web / Network Security",
-    title: "Database Port Exposure — uho.ac.id",
+    title: "Database Port Exposure � uho.ac.id",
     body: "Menemukan exposed database port dan potensi SQL Injection pada infrastruktur web uho.ac.id melalui proses reconnaissance menggunakan Nmap, pengujian query injection, dan validasi dengan Ncat. Temuan ini bersifat responsible disclosure.",
     tags: ["Nmap", "SQL Injection", "Ncat", "Port Scanning", "Network Recon"],
     status: "Responsible Disclosure",
@@ -468,14 +632,57 @@ function Portfolio() {
   useReveal();
 
   useEffect(() => {
+    // Lenis Smooth Scroll Initialization
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing yang sangat smooth
+      direction: 'vertical', // vertical, horizontal
+      gestureDirection: 'vertical', // vertical, horizontal, both
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Scroll Navbar logic
     const fn = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', fn);
-    return () => window.removeEventListener('scroll', fn);
+
+    // Update nav links to use Lenis for smooth anchor scrolling
+    const handleAnchorClick = (e) => {
+      const target = e.currentTarget.getAttribute('href');
+      if (target && target.startsWith('#')) {
+        e.preventDefault();
+        lenis.scrollTo(target);
+        setMenuOpen(false); // Close mobile menu if open
+      }
+    };
+
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+      link.addEventListener('click', handleAnchorClick);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', fn);
+      lenis.destroy();
+      links.forEach(link => {
+        link.removeEventListener('click', handleAnchorClick);
+      });
+    };
   }, []);
 
   return (
     <>
       <style>{STYLES}</style>
+      <BackgroundMusic />
 
       {/* ── NAVBAR ── */}
       <nav className="navbar" style={{ background: scrolled ? 'rgba(10,10,15,.97)' : 'rgba(10,10,15,.7)' }}>
@@ -506,13 +713,13 @@ function Portfolio() {
           <div className="hero-badge"><span className="hero-badge-dot" /> Available for Opportunities</div>
           <h1 className="hero-name">
             <span className="glitch-wrapper" data-text="Muhammad">Muhammad</span><br />
-            <span className="highlight">Fauzan</span> Suahrman
+            <span className="highlight">Fauzan</span> Suharman
           </h1>
           <p className="hero-tagline">
             <span className="cmd">$</span>{typed}<span className="cursor">_</span>
           </p>
           <p className="hero-desc">
-            D3 Teknik Otomasi Sistem Permesinan · Politeknik ATI Makassar · GPA 3.52/4.0.
+            D3 Teknik Otomasi Sistem Permesinan � Politeknik ATI Makassar � GPA 3.52/4.0.
             Berpengalaman dalam PLC, IoT integration, embedded systems, dan security research.
           </p>
           <div className="hero-cta">
@@ -523,7 +730,7 @@ function Portfolio() {
           <div className="hero-pills">
             {[
               { icon: "📍", text: "Kendari, Sulawesi Tenggara" },
-              { icon: "🎓", text: "D3 Otomasi – ATI Makassar" },
+              { icon: "🎓", text: "D3 Otomasi � ATI Makassar" },
               { icon: "🏆", text: "BNSP Certified" },
               { icon: "🔐", text: "Ethical Pentester" },
             ].map(p => (
@@ -538,13 +745,13 @@ function Portfolio() {
         <div id="about" className="sw">
           <div className="reveal">
             <p className="section-label">about me</p>
-            <h2 className="section-title">Engineer · Builder · Problem Solver</h2>
+            <h2 className="section-title">Engineer � Builder � Problem Solver</h2>
           </div>
           <div className="about-grid">
             <div className="about-text reveal-left">
               <p>Lulusan D3 Teknik Otomasi Sistem Permesinan dari Politeknik ATI Makassar dengan IPK 3.52/4.0. Fondasi kuat dalam electrical systems, control panel design, dan programmable logic controllers.</p>
-              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance &amp; troubleshooting alat berat: RTG, Container Crane, Terminal Truck — serta pengujian sistem otomasi industri.</p>
-              <p>Selain automation, aktif di ranah security research — menemukan vulnerabilitas pada sistem RF keyless dan web infrastructure, dengan pendekatan ethical &amp; responsible disclosure.</p>
+              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance &amp; troubleshooting alat berat: RTG, Container Crane, Terminal Truck � serta pengujian sistem otomasi industri.</p>
+              <p>Selain automation, aktif di ranah security research � menemukan vulnerabilitas pada sistem RF keyless dan web infrastructure, dengan pendekatan ethical &amp; responsible disclosure.</p>
               <div className="about-stats">
                 {[
                   { target: "352", suffix: "", raw: "3.52", label: "GPA / 4.0" },
@@ -642,7 +849,7 @@ function Portfolio() {
           </div>
           <p className="sec-intro reveal">
             Di luar automation engineering, saya aktif melakukan security research pada sistem embedded dan infrastruktur web.
-            Semua temuan dilakukan secara etis — tidak untuk tujuan eksploitasi — dan dilaporkan melalui channel responsible disclosure.
+            Semua temuan dilakukan secara etis � tidak untuk tujuan eksploitasi � dan dilaporkan melalui channel responsible disclosure.
           </p>
           <div className="sec-grid">
             {secFindings.map((f, i) => (
@@ -671,7 +878,7 @@ function Portfolio() {
           <div className="disclosure-box reveal">
             <span className="disclosure-icon">⚠️</span>
             <div className="disclosure-text">
-              <strong>Disclaimer — Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait untuk perbaikan.
+              <strong>Disclaimer � Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait untuk perbaikan.
             </div>
           </div>
         </div>
@@ -700,7 +907,7 @@ function Portfolio() {
 
       {/* ── FOOTER ── */}
       <footer className="footer">
-        <p className="footer-copy">© 2025 <span>Muhammad Fauzan Suahrman</span> · Automation &amp; Security Engineer</p>
+        <p className="footer-copy">� 2025 <span>Muhammad Fauzan Suharman</span> � Automation &amp; Security Engineer</p>
         <a href="#hero" className="footer-back">↑ back to top</a>
       </footer>
     </>
@@ -711,3 +918,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(
 </script>
 </body>
 </html>
+
