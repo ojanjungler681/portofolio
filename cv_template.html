@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>CV - Muhammad Fauzan Suharman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a24;
+      --text2: #4a4a5c;
+      --accent: #d97706; /* Darker amber for print readability */
+      --accent2: #b45309;
+      --border: #e2e8f0;
+      --disp: 'Bricolage Grotesque', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    @page {
+      size: A4;
+      margin: 0; /* Removing margins so we have full control via CSS padding */
+    }
+
+    body {
+      font-family: var(--disp);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* Page container to force page breaks if needed */
+    .page {
+      width: 210mm;
+      padding: 15mm 15mm;
+      position: relative;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: #080810; /* Dark header */
+      color: white;
+      padding: 15mm;
+      border-radius: 8px;
+      margin-bottom: 8mm;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 2mm;
+    }
+    .header h1 span {
+      color: #f59e0b;
+    }
+    .header h2 {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      margin-bottom: 4mm;
+    }
+    .header-desc {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #94a3b8;
+      max-width: 90%;
+      margin-bottom: 5mm;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3mm 6mm;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 4mm;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+      color: #cbd5e1;
+    }
+    .contact-item svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── MAIN GRID ── */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 10mm;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 8mm;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.5mm;
+      margin-bottom: 4mm;
+      color: var(--text);
+      display: inline-block;
+    }
+
+    /* ── LISTS & TEXT ── */
+    p {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--text2);
+      margin-bottom: 3mm;
+    }
+    
+    .item { margin-bottom: 4mm; }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1mm;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .item-meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .item-subtitle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text2);
+      font-weight: 600;
+      margin-bottom: 1mm;
+    }
+    .item ul {
+      list-style: none;
+      padding-left: 2mm;
+    }
+    .item ul li {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text2);
+      position: relative;
+      padding-left: 3mm;
+      margin-bottom: 1mm;
+    }
+    .item ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* ── TAGS ── */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 2mm;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 1mm 2mm;
+      border-radius: 4px;
+      color: var(--text2);
+    }
+    
+    /* ── SIDEBAR SKILLS ── */
+    .skill-group {
+      margin-bottom: 4mm;
+    }
+    .skill-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1mm;
+    }
+    
+    .achievement-card {
+      border: 1px solid var(--border);
+      padding: 3mm;
+      border-radius: 6px;
+      margin-bottom: 3mm;
+      background: #f8fafc;
+    }
+    .ach-meta {
+      display: flex;
+      gap: 2mm;
+      margin-bottom: 1.5mm;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+    }
+    .ach-pill {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 0.5mm 1.5mm;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Muhammad <span>Fauzan Suharman</span></h1>
+      <h2>Automation & Security Engineer</h2>
+      <p class="header-desc">
+        D3 Teknik Otomasi Sistem Permesinan | Politeknik ATI Makassar | GPA 3.52/4.0. Berpengalaman dalam PLC, IoT integration, embedded systems, dan security research.
+      </p>
+      <div class="contact-bar">
+        <div class="contact-item">✉️ fauzhan0822@gmail.com</div>
+        <div class="contact-item">📱 +62 852-2062-5584</div>
+        <div class="contact-item">🐙 github.com/ojanjungler681</div>
+        <div class="contact-item">💼 in/muhammad-fauzan-suharman</div>
+        <div class="contact-item">📍 Kendari, Sulawesi Tenggara</div>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        
+        <!-- EXPERIENCE -->
+        <section class="section">
+          <h3 class="section-title">Experience</h3>
+          
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Internship Engineer</div>
+              <div class="item-meta">Okt 2024 - Mei 2025</div>
+            </div>
+            <div class="item-subtitle">PT Pelabuhan Indonesia (Pelindo)</div>
+            <ul>
+              <li>Maintenance & repair alat berat industri: RTG, Container Crane, Terminal Truck</li>
+              <li>Troubleshooting electrical & control systems pada peralatan pelabuhan skala besar</li>
+              <li>Assembly control panel & automation testing pada sistem industri</li>
+            </ul>
+          </div>
+          
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Academic & Freelance Projects</div>
+              <div class="item-meta">2024 - 2025</div>
+            </div>
+            <div class="item-subtitle">Self-directed / Bisnis Mandiri</div>
+            <ul>
+              <li>IoT monitoring & inventory system: ESP32, barcode scanner, Google Sheets, Telegram Bot</li>
+              <li>Control panel design & electrical installation untuk automation prototype</li>
+              <li>Embedded WebServer dashboard dengan live sensor data tanpa server eksternal</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section">
+          <h3 class="section-title">Key Projects</h3>
+          
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">IoT Inventory Monitoring System</div>
+            </div>
+            <p>Sistem monitoring inventaris real-time berbasis ESP32 dengan barcode scanner. Data tersinkron otomatis ke Google Sheets dan notifikasi dikirim via Telegram Bot setiap ada perubahan stok.</p>
+            <div class="tags">
+              <span class="tag">ESP32</span> <span class="tag">Barcode Scanner</span> <span class="tag">Google Sheets</span> <span class="tag">Telegram Bot</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">Industrial Control Panel Design</div>
+            </div>
+            <p>Perancangan & implementasi panel kontrol industri lengkap: PLC Siemens, full wiring diagram, power distribution, dan electrical installation hingga pengujian sistem otomasi.</p>
+            <div class="tags">
+              <span class="tag">PLC Siemens</span> <span class="tag">Wiring</span> <span class="tag">HMI</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PUBLICATIONS -->
+        <section class="section">
+          <h3 class="section-title">Publications</h3>
+          <div class="item">
+            <div class="item-header">
+              <div class="item-title">ESP32-Based Inventory Tracker for Goods Recording</div>
+              <div class="item-meta">July 2026</div>
+            </div>
+            <div class="item-subtitle">Research in Education, Technology, and Multiculture (RIETM)</div>
+            <p>Vol. 5, Issue 3, pp. 208-221 | ISSN 3025-6763<br>
+            <strong>Authors:</strong> S. W. Sidehabi, Wahidah, S. N. Jabir, M. R. Wahyudin, <strong>Muhammad Fauzan Suharman</strong></p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        
+        <!-- SKILLS -->
+        <section class="section">
+          <h3 class="section-title">Skills</h3>
+          
+          <div class="skill-group">
+            <div class="skill-title">Microcontrollers</div>
+            <div class="tags">
+              <span class="tag">Arduino</span> <span class="tag">ESP32</span> <span class="tag">ESP8266</span>
+            </div>
+          </div>
+          
+          <div class="skill-group">
+            <div class="skill-title">PLC & Automation</div>
+            <div class="tags">
+              <span class="tag">Siemens S7</span> <span class="tag">Omron CP/CJ</span> <span class="tag">HMI</span>
+            </div>
+          </div>
+          
+          <div class="skill-group">
+            <div class="skill-title">Electrical</div>
+            <div class="tags">
+              <span class="tag">Control Panel</span> <span class="tag">Wiring</span> <span class="tag">Troubleshooting</span>
+            </div>
+          </div>
+          
+          <div class="skill-group">
+            <div class="skill-title">Cybersecurity</div>
+            <div class="tags">
+              <span class="tag">Nmap</span> <span class="tag">Nuclei</span> <span class="tag">Censys</span> <span class="tag">RF 433MHz</span> <span class="tag">SQLi</span> <span class="tag">Recon</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY RESEARCH -->
+        <section class="section">
+          <h3 class="section-title">Security Research</h3>
+          
+          <div class="achievement-card">
+            <div class="ach-meta"><span class="ach-pill">CRITICAL</span> <span>9.8/10.0</span></div>
+            <div class="item-title" style="margin-bottom: 1mm;">Apache Solr Exposure — geoservices.co.id</div>
+            <p style="margin-bottom: 0;">Admin Panel dapat diakses publik tanpa autentikasi, mengekspos konfigurasi & server sensitif.</p>
+          </div>
+
+          <div class="achievement-card">
+            <div class="ach-meta"><span class="ach-pill">CRITICAL</span> <span>9.8/10.0</span></div>
+            <div class="item-title" style="margin-bottom: 1mm;">Exposed .git & DB — SPPD Pemkot Kendari</div>
+            <p style="margin-bottom: 0;">Direktori .git/ dan backup database terekspos secara publik berisi source code & data sensitif.</p>
+          </div>
+
+          <div class="item" style="margin-top: 4mm;">
+            <div class="item-title">Keyless Remote Signal Jamming</div>
+            <p style="margin-bottom: 1mm;">Sinyal di-jamming menggunakan ESP32 + CC1101 pada frekuensi 433MHz.</p>
+          </div>
+        </section>
+        
+        <!-- CERTIFICATIONS -->
+        <section class="section">
+          <h3 class="section-title">Certifications</h3>
+          <ul>
+            <li style="font-family: var(--mono); font-size: 0.75rem; margin-bottom: 2mm; color: var(--text2)"><strong>BNSP</strong> - Industrial Automation Foreman</li>
+            <li style="font-family: var(--mono); font-size: 0.75rem; margin-bottom: 2mm; color: var(--text2)"><strong>BNSP</strong> - Implementing K3L in the Workplace</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Fauzan Suharman � Automation & Security Engineer</title>
-  <meta name="description" content="Portfolio Muhammad Fauzan Suharman � Automation Engineer, Embedded Systems, IoT, Ethical Pentesting. Kendari, Sulawesi Tenggara." />
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <title>Muhammad Fauzan Suharman &mdash; Automation &amp; Security Engineer</title>
+  <meta name="description" content="Portfolio Muhammad Fauzan Suharman - Automation and Security Engineer with experience in industrial maintenance, PLC, embedded systems, IoT, and responsible security research." />
+  <meta name="theme-color" content="#111315" />
+  <meta property="og:title" content="Muhammad Fauzan Suharman - Automation &amp; Security Engineer" />
+  <meta property="og:description" content="Industrial automation, maintenance, embedded systems, IoT, and responsible security research portfolio." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23111315'/%3E%3Cpath d='M14 44V20h8l10 14 10-14h8v24h-8V32L32 46 22 32v12z' fill='%23c47a44'/%3E%3C/svg%3E" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-  <style>*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0a0f;overflow-x:hidden}</style>
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{background:#080810;overflow-x:hidden}</style>
 </head>
 <body>
 <div id="root"></div>
@@ -18,17 +24,17 @@ const { useEffect, useState, useRef, useCallback } = React;
 
 /* ═══════════════════════════════════════════════════ STYLES ═══ */
 const STYLES = `
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0f;--bg2:#0c0c16;--bg3:#11111e;
-  --accent:#00e5a0;--accent2:#00b87a;--accent3:#00c6ff;
-  --red:#ff4466;
-  --glow:rgba(0,229,160,.16);--glow2:rgba(0,229,160,.38);
-  --text:#e8e8f0;--text2:#8888a8;
-  --border:rgba(0,229,160,.11);--card:rgba(13,13,24,.9);
-  --mono:'Space Mono',monospace;--disp:'Syne',sans-serif;
-  --r:14px;--tr:.35s cubic-bezier(.4,0,.2,1);
+  --bg:#111315;--bg2:#171a1e;--bg3:#1d2126;
+  --accent:#c47a44;--accent2:#a85f30;--accent3:#d99a6c;
+  --red:#c86b6b;
+  --glow:rgba(196,122,68,.08);--glow2:rgba(196,122,68,.14);
+  --text:#f1efe9;--text2:#a5a8ad;
+  --border:rgba(241,239,233,.12);--card:#171a1e;
+  --mono:'IBM Plex Mono',monospace;--disp:'IBM Plex Sans',sans-serif;
+  --r:4px;--tr:.22s ease;
 }
 html{scroll-behavior:auto} /* Lenis needs auto */
 body{background:var(--bg);color:var(--text);font-family:var(--disp);overflow-x:hidden;min-height:100vh}
@@ -61,7 +67,7 @@ html.lenis, html.lenis body {
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pulse-ring{0%{transform:scale(.9);box-shadow:0 0 0 0 var(--glow2)}70%{transform:scale(1);box-shadow:0 0 0 18px rgba(0,229,160,0)}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(0,229,160,0)}}
+@keyframes pulse-ring{0%{transform:scale(.9);box-shadow:0 0 0 0 var(--glow2)}70%{transform:scale(1);box-shadow:0 0 0 18px rgba(245,158,11,0)}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(245,158,11,0)}}
 @keyframes grad-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes spin-slow{to{transform:rotate(360deg)}}
@@ -82,7 +88,7 @@ html.lenis, html.lenis body {
 @keyframes scanline{0%{top:0%}100%{top:100%}}
 @keyframes border-flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 @keyframes matrix-char{0%{opacity:0;transform:translateY(-20px)}50%{opacity:1}100%{opacity:0;transform:translateY(20px)}}
-@keyframes neon-pulse{0%,100%{box-shadow:0 0 6px var(--accent),0 0 16px var(--glow)}50%{box-shadow:0 0 12px var(--accent),0 0 32px var(--glow2),0 0 60px rgba(0,229,160,.1)}}
+@keyframes neon-pulse{0%,100%{box-shadow:0 0 6px var(--accent),0 0 16px var(--glow)}50%{box-shadow:0 0 12px var(--accent),0 0 32px var(--glow2),0 0 60px rgba(245,158,11,.1)}}
 @keyframes number-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes stagger-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes red-pulse{0%,100%{box-shadow:0 0 6px #ff4466,0 0 16px rgba(255,68,102,.2)}50%{box-shadow:0 0 16px #ff4466,0 0 36px rgba(255,68,102,.35)}}
@@ -96,152 +102,203 @@ html.lenis, html.lenis body {
 .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
 .reveal-right.visible{opacity:1;transform:none}
 
-/* ── NAVBAR ── */
-.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:66px;backdrop-filter:blur(22px) saturate(1.5);border-bottom:1px solid var(--border);transition:background var(--tr)}
-.nav-logo{font-family:var(--mono);font-size:.95rem;color:var(--accent);letter-spacing:.05em;text-decoration:none;display:flex;align-items:center;gap:.3rem}
-.nav-logo-bracket{color:var(--text2);font-size:1.1rem}
-.nav-links{display:flex;gap:1.8rem;list-style:none}
-.nav-links a{font-family:var(--mono);font-size:.75rem;color:var(--text2);text-decoration:none;letter-spacing:.07em;transition:color var(--tr);position:relative;padding-bottom:4px}
+/* -- NAVBAR -- */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:62px;backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.05);transition:background var(--tr)}
+.nav-logo{font-family:var(--disp);font-size:1.05rem;font-weight:800;color:var(--text);letter-spacing:-.02em;text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:.72rem;color:var(--text2);text-decoration:none;letter-spacing:.06em;transition:color var(--tr);position:relative;padding-bottom:3px}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--tr)}
-.nav-links a:hover{color:var(--accent)}
+.nav-links a:hover{color:var(--text)}
 .nav-links a:hover::after{transform:scaleX(1)}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
-.hamburger span{width:24px;height:2px;background:var(--accent);border-radius:2px;transition:var(--tr);display:block}
-.mobile-menu{display:none;position:fixed;inset:66px 0 0 0;z-index:99;background:rgba(10,10,15,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.hamburger span{width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:var(--tr);display:block}
+.mobile-menu{display:none;position:fixed;inset:62px 0 0 0;z-index:99;background:rgba(8,8,16,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
 .mobile-menu.open{display:flex;animation:fadeIn .2s ease}
-.mobile-menu a{font-family:var(--mono);font-size:1.1rem;color:var(--text2);text-decoration:none;padding:.5rem 1rem;transition:color var(--tr)}
+.mobile-menu a{font-family:var(--mono);font-size:1rem;color:var(--text2);text-decoration:none;padding:.5rem 1rem;transition:color var(--tr)}
 .mobile-menu a:hover{color:var(--accent)}
 
-/* ── HERO ── */
-.hero{min-height:100vh;display:flex;align-items:center;padding-top:66px;position:relative;overflow:hidden}
-.hero-inner{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,8vw,10rem);width:100%;position:relative;z-index:2}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,160,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 55% 50%,rgba(0,0,0,.7) 0%,transparent 68%);pointer-events:none}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
-.hero-orb-a{width:540px;height:540px;background:rgba(0,229,160,.065);right:-60px;top:5%;animation:float 9s ease-in-out infinite}
-.hero-orb-b{width:340px;height:340px;background:rgba(0,198,255,.045);right:190px;top:48%;animation:float 12s ease-in-out infinite reverse}
-.hero-orb-c{width:200px;height:200px;background:rgba(0,229,160,.04);left:10%;bottom:15%;animation:float2 7s ease-in-out infinite}
-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--accent);background:var(--glow);border:1px solid var(--border);border-radius:100px;padding:.38rem 1rem;margin-bottom:1.8rem;animation:fadeUp .5s .1s ease both}
-.hero-badge-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse-ring 2s infinite;flex-shrink:0}
-.hero-name{font-family:var(--disp);font-size:clamp(2.6rem,7vw,5.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;animation:fadeUp .6s .2s ease both;position:relative}
-.hero-name .highlight{background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:grad-shift 4s linear infinite}
-.glitch-wrapper{position:relative;display:inline-block}
-.glitch-wrapper::before,.glitch-wrapper::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;font-family:var(--disp);font-size:inherit;font-weight:800;line-height:1.05}
-.glitch-wrapper::before{color:rgba(255,68,102,.6);animation:glitch1 4s infinite linear;text-shadow:none}
-.glitch-wrapper::after{color:rgba(0,198,255,.5);animation:glitch2 4s infinite linear}
-.hero-tagline{font-family:var(--mono);font-size:clamp(.85rem,2vw,1.05rem);color:var(--text2);margin-top:1.2rem;letter-spacing:.04em;animation:fadeUp .6s .3s ease both}
-.hero-tagline .cmd{color:var(--accent);margin-right:.4rem}
-.hero-tagline .cursor{animation:blink 1.1s infinite;color:var(--accent)}
-.hero-desc{max-width:560px;color:var(--text2);font-size:.97rem;line-height:1.9;margin-top:1.6rem;animation:fadeUp .6s .4s ease both}
-.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;animation:fadeUp .6s .5s ease both}
-.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#060912;font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.07em;padding:.85rem 1.9rem;border-radius:var(--r);border:none;cursor:pointer;text-decoration:none;transition:all var(--tr);box-shadow:0 0 28px var(--glow);position:relative;overflow:hidden}
-.btn-primary::after{content:'';position:absolute;top:-50%;left:-100%;width:60%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-15deg);transition:none}
-.btn-primary:hover{background:#00ffb3;box-shadow:0 0 52px var(--glow2);transform:translateY(-3px)}
-.btn-primary:hover::after{transition:left .5s ease;left:200%}
-.btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--accent);font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.07em;padding:.85rem 1.9rem;border-radius:var(--r);border:1px solid var(--accent);cursor:pointer;text-decoration:none;transition:all var(--tr)}
-.btn-outline:hover{background:var(--glow);transform:translateY(-3px);box-shadow:0 0 24px var(--glow)}
-.btn-red{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,68,102,.12);color:#ff4466;font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.07em;padding:.85rem 1.9rem;border-radius:var(--r);border:1px solid rgba(255,68,102,.35);cursor:pointer;text-decoration:none;transition:all var(--tr)}
-.btn-red:hover{background:rgba(255,68,102,.22);transform:translateY(-3px);box-shadow:0 0 24px rgba(255,68,102,.2)}
+/* -- HERO -- */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:62px;position:relative;overflow:hidden}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,8vw,8rem);width:100%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--accent);background:rgba(255,180,84,.08);border:1px solid rgba(255,180,84,.15);border-radius:4px;padding:.3rem .8rem;margin-bottom:2rem}
+.hero-badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse-ring 2s infinite}
+.hero-name{font-family:var(--disp);font-size:clamp(2.8rem,8vw,5.5rem);font-weight:800;line-height:0.95;letter-spacing:-.04em;margin-bottom:1.5rem}
+.hero-desc{max-width:500px;color:var(--text2);font-family:var(--mono);font-size:.85rem;line-height:1.8;letter-spacing:.02em}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.2rem}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#050508;font-family:var(--mono);font-size:.75rem;font-weight:700;padding:.85rem 1.8rem;border-radius:6px;border:none;cursor:pointer;text-decoration:none;transition:all var(--tr)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--text);font-family:var(--mono);font-size:.75rem;padding:.85rem 1.8rem;border-radius:6px;border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:all var(--tr)}
+.btn-outline:hover{border-color:var(--text);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.btn-red{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,77,109,.1);color:var(--red);font-family:var(--mono);font-size:.75rem;padding:.85rem 1.8rem;border-radius:6px;border:1px solid rgba(255,77,109,.2);cursor:pointer;text-decoration:none;transition:all var(--tr)}
 
-/* ── SECTION COMMON ── */
-.sw{padding:6rem clamp(1.5rem,8vw,10rem);max-width:1200px;margin:0 auto}
-.section-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem}
-.section-label::before{content:'//';opacity:.45}
-.section-title{font-family:var(--disp);font-size:clamp(1.8rem,4vw,2.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:3rem}
+/* -- SECTION COMMON -- */
+.sw{padding:5.5rem clamp(1.5rem,8vw,8rem);max-width:1100px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
+.section-label::before{content:'';width:28px;height:1px;background:var(--accent);opacity:.7;flex-shrink:0}
+.section-title{font-family:var(--disp);font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;letter-spacing:-.03em;margin-bottom:2.8rem;line-height:1.1}
 
-/* ── ABOUT ── */
+/* -- ABOUT -- */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.about-text p{color:var(--text2);line-height:1.92;margin-bottom:1rem;font-size:.96rem}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;backdrop-filter:blur(16px);transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);cursor:default}
-.stat-card:hover{border-color:rgba(0,229,160,.42);box-shadow:0 6px 28px var(--glow);transform:translateY(-3px)}
-.stat-value{font-family:var(--disp);font-size:2.1rem;font-weight:800;color:var(--accent)}
-.stat-label{font-family:var(--mono);font-size:.7rem;color:var(--text2);letter-spacing:.07em;margin-top:.3rem}
+.about-text p{color:var(--text2);line-height:1.95;margin-bottom:1.1rem;font-size:.88rem;font-family:var(--mono)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:2.2rem}
+.stat-card{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.1);border-radius:8px;padding:1.1rem 1.4rem;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);cursor:default}
+.stat-card:hover{border-color:rgba(245,158,11,.35);box-shadow:0 6px 24px rgba(245,158,11,.1);transform:translateY(-2px)}
+.stat-value{font-family:var(--disp);font-size:2rem;font-weight:800;color:var(--accent)}
+.stat-label{font-family:var(--mono);font-size:.65rem;color:var(--text2);letter-spacing:.07em;margin-top:.25rem}
 
-/* ── SKILLS ── */
+/* -- SKILLS -- */
 .skills-side{display:flex;flex-direction:column;gap:2rem}
-.skill-group-title{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
-.skill-tags{display:flex;flex-wrap:wrap;gap:.45rem}
-.skill-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;padding:.38rem .9rem;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);transition:all var(--tr);cursor:default;animation:stagger-in .4s ease both}
-.skill-tag:hover{background:var(--glow);border-color:var(--accent);color:var(--accent);transform:translateY(-3px) scale(1.04)}
-.cert-badge{display:inline-flex;align-items:center;gap:.55rem;background:linear-gradient(135deg,rgba(0,229,160,.12),rgba(0,198,255,.08));border:1px solid rgba(0,229,160,.25);border-radius:10px;padding:.65rem 1.1rem;font-family:var(--mono);font-size:.73rem;color:var(--accent);margin-right:.5rem;margin-bottom:.5rem;transition:all var(--tr)}
-.cert-badge:hover{box-shadow:0 4px 22px var(--glow);transform:translateY(-2px)}
+.skill-group-title{font-family:var(--mono);font-size:.63rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.7rem;opacity:.8}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;padding:.32rem .8rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--text2);transition:all var(--tr);cursor:default;animation:stagger-in .4s ease both}
+.skill-tag:hover{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--accent);transform:translateY(-2px)}
+.cert-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:6px;padding:.55rem 1rem;font-family:var(--mono);font-size:.7rem;color:var(--accent);margin-right:.4rem;margin-bottom:.4rem;transition:all var(--tr)}
+.cert-badge:hover{box-shadow:0 4px 18px rgba(245,158,11,.15);transform:translateY(-2px)}
 
-/* ── TIMELINE ── */
-.timeline{position:relative;padding-left:2.5rem}
-.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
-.t-item{position:relative;margin-bottom:2.5rem}
-.t-dot{position:absolute;left:-2.5rem;top:1.6rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 12px var(--glow2);transform:translateX(-5.5px)}
-.t-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem 2rem;backdrop-filter:blur(16px);transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr)}
-.t-card:hover{border-color:rgba(0,229,160,.35);box-shadow:0 8px 44px rgba(0,229,160,.1);transform:translateX(8px)}
-.t-meta{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
-.t-role{font-family:var(--disp);font-size:1.08rem;font-weight:700}
-.t-period{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.07em;white-space:nowrap;margin-top:4px}
-.t-company{font-family:var(--mono);font-size:.78rem;color:var(--text2);margin-bottom:1rem}
-.t-list{list-style:none;display:flex;flex-direction:column;gap:.55rem}
-.t-list li{color:var(--text2);font-size:.88rem;line-height:1.65;padding-left:1.2rem;position:relative}
-.t-list li::before{content:'�';position:absolute;left:0;color:var(--accent);font-weight:700}
-
-/* ── PROJECTS ── */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-.p-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:2rem;backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr);transform-style:preserve-3d;cursor:default}
-.p-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--glow) 0%,transparent 55%);opacity:0;transition:opacity var(--tr)}
+/* -- EDUCATION -- */
+.edu-card{display:grid;grid-template-columns:auto 1fr;gap:1.35rem;align-items:start;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1.7rem;max-width:760px;transition:border-color var(--tr),transform var(--tr)}
+.edu-card:hover{border-color:rgba(196,122,68,.35);transform:translateY(-3px)}
+.edu-mark{width:50px;height:50px;border:1px solid rgba(196,122,68,.28);background:rgba(196,122,68,.08);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--accent);border-radius:4px}
+.edu-degree{font-family:var(--disp);font-size:1.05rem;font-weight:700;margin-bottom:.35rem}
+.edu-school{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-bottom:.65rem}
+.edu-meta{display:flex;flex-wrap:wrap;gap:.55rem 1.2rem;color:var(--text2);font-family:var(--mono);font-size:.72rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem}
+.p-card{background:rgba(15,15,31,.9);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.75rem;position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);transform-style:preserve-3d;cursor:default}
+.p-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,.05) 0%,transparent 55%);opacity:0;transition:opacity var(--tr)}
 .p-card:hover::before{opacity:1}
-.p-card:hover{border-color:rgba(0,229,160,.4);box-shadow:0 16px 56px rgba(0,229,160,.13)}
-.p-card .shine{content:'';position:absolute;top:-50%;left:-100%;width:50%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transform:skewX(-15deg);transition:none;pointer-events:none}
+.p-card:hover{border-color:rgba(245,158,11,.25);box-shadow:0 12px 40px rgba(245,158,11,.08);transform:translateY(-4px)}
+.p-card .shine{content:'';position:absolute;top:-50%;left:-100%;width:50%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.03),transparent);transform:skewX(-15deg);transition:none;pointer-events:none}
 .p-card:hover .shine{transition:left .7s ease;left:200%}
-.p-num{font-family:var(--mono);font-size:.66rem;color:var(--accent);letter-spacing:.14em;margin-bottom:1.2rem;opacity:.6}
-.p-icon{font-size:2rem;margin-bottom:1rem}
-.p-title{font-family:var(--disp);font-size:1.08rem;font-weight:700;margin-bottom:.75rem;position:relative}
-.p-desc{color:var(--text2);font-size:.87rem;line-height:1.78;margin-bottom:1.5rem;position:relative}
-.p-tags{display:flex;flex-wrap:wrap;gap:.4rem;position:relative}
-.p-tag{font-family:var(--mono);font-size:.63rem;letter-spacing:.06em;padding:.28rem .72rem;border-radius:5px;background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.2);color:var(--accent)}
-.p-glow{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity var(--tr)}
+.p-num{font-family:var(--mono);font-size:.62rem;color:var(--accent);letter-spacing:.12em;margin-bottom:1rem;opacity:.55}
+.p-icon{font-size:1.8rem;margin-bottom:.9rem}
+.p-title{font-family:var(--disp);font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.p-desc{color:var(--text2);font-family:var(--mono);font-size:.78rem;line-height:1.75;margin-bottom:1.3rem}
+.p-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.p-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;padding:.24rem .65rem;border-radius:4px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);color:var(--accent)}
+.p-glow{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity var(--tr)}
 .p-card:hover .p-glow{opacity:1}
 
-/* ── SECURITY SECTION ── */
-.sec-bg{background:linear-gradient(180deg,var(--bg) 0%,rgba(12,8,20,.95) 100%);position:relative;overflow:hidden}
-.sec-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,68,102,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,68,102,.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
-.sec-scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,68,102,.3),transparent);top:0;animation:scanline 5s linear infinite;pointer-events:none}
-.section-label.red{color:#ff4466}
-.section-label.red::before{content:'//'}
-.sec-intro{color:var(--text2);font-size:.97rem;line-height:1.88;max-width:640px;margin-bottom:3rem}
-.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:3rem}
-.sec-card{background:rgba(18,10,22,.92);border:1px solid rgba(255,68,102,.18);border-radius:var(--r);padding:2rem;backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);cursor:default}
-.sec-card:hover{border-color:rgba(255,68,102,.45);box-shadow:0 12px 48px rgba(255,68,102,.12);transform:translateY(-5px)}
-.sec-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,68,102,.06) 0%,transparent 55%);opacity:0;transition:opacity var(--tr)}
+/* -- TIMELINE -- */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:6px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.t-item{position:relative;margin-bottom:2.2rem}
+.t-dot{position:absolute;left:-2rem;top:1.4rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 10px var(--glow2);transform:translateX(-4.5px)}
+.t-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.5rem 1.75rem;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr)}
+.t-card:hover{border-color:rgba(245,158,11,.3);box-shadow:0 6px 32px rgba(245,158,11,.08);transform:translateX(6px)}
+.t-meta{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.t-role{font-family:var(--disp);font-size:1rem;font-weight:700}
+.t-period{font-family:var(--mono);font-size:.65rem;color:var(--accent);letter-spacing:.07em;white-space:nowrap;margin-top:3px}
+.t-company{font-family:var(--mono);font-size:.72rem;color:var(--text2);margin-bottom:.9rem}
+.t-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.t-list li{color:var(--text2);font-family:var(--mono);font-size:.8rem;line-height:1.65;padding-left:1.1rem;position:relative}
+.t-list li::before{content:'-';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* -- SECURITY SECTION -- */
+.sec-bg{background:linear-gradient(180deg,var(--bg) 0%,rgba(14,6,18,.98) 100%);position:relative;overflow:hidden}
+.sec-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(239,68,68,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(239,68,68,.025) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.sec-scanline{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(239,68,68,.25),transparent);top:0;animation:scanline 6s linear infinite;pointer-events:none}
+.section-label.red{color:#f87171}
+.sec-intro{color:var(--text2);font-family:var(--mono);font-size:.85rem;line-height:1.88;max-width:620px;margin-bottom:2.8rem}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-bottom:2.5rem}
+.sec-card{background:rgba(20,8,18,.95);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:1.75rem;position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);cursor:default}
+.sec-card:hover{border-color:rgba(239,68,68,.4);box-shadow:0 10px 40px rgba(239,68,68,.1);transform:translateY(-4px)}
+.sec-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(239,68,68,.05) 0%,transparent 55%);opacity:0;transition:opacity var(--tr)}
 .sec-card:hover::before{opacity:1}
-.sec-card-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
-.sec-icon{width:46px;height:46px;border-radius:10px;background:rgba(255,68,102,.1);border:1px solid rgba(255,68,102,.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:box-shadow var(--tr)}
-.sec-card:hover .sec-icon{box-shadow:0 0 18px rgba(255,68,102,.35)}
-.sec-card-label{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:#ff4466;text-transform:uppercase;margin-bottom:.3rem}
-.sec-card-title{font-family:var(--disp);font-size:1.05rem;font-weight:700}
-.sec-card-body{color:var(--text2);font-size:.87rem;line-height:1.78;margin-bottom:1.4rem}
-.sec-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
-.sec-tag{font-family:var(--mono);font-size:.63rem;letter-spacing:.06em;padding:.28rem .72rem;border-radius:5px;background:rgba(255,68,102,.08);border:1px solid rgba(255,68,102,.22);color:#ff4466}
-.sec-status{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#ff4466;background:rgba(255,68,102,.08);border:1px solid rgba(255,68,102,.22);border-radius:100px;padding:.32rem .85rem}
-.sec-status-dot{width:6px;height:6px;background:#ff4466;border-radius:50%;animation:pulse-ring 2s infinite}
-.sec-skills{margin-top:2.5rem}
-.sec-skill-title{font-family:var(--mono);font-size:.7rem;color:#ff4466;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
-.disclosure-box{margin-top:2.5rem;background:rgba(255,68,102,.06);border:1px solid rgba(255,68,102,.2);border-radius:var(--r);padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start}
-.disclosure-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px}
-.disclosure-text{font-family:var(--mono);font-size:.77rem;color:var(--text2);line-height:1.75}
-.disclosure-text strong{color:#ff4466}
+.sec-card-top{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.sec-icon{width:42px;height:42px;border-radius:8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.sec-card-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:#f87171;text-transform:uppercase;margin-bottom:.25rem}
+.sec-card-title{font-family:var(--disp);font-size:1rem;font-weight:700}
+.sec-card-body{color:var(--text2);font-family:var(--mono);font-size:.8rem;line-height:1.75;margin-bottom:1.3rem}
+.sec-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.1rem}
+.sec-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;padding:.24rem .65rem;border-radius:4px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);color:#f87171}
+.sec-status{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;color:#f87171;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);border-radius:4px;padding:.28rem .75rem}
+.sec-status-dot{width:5px;height:5px;background:#f87171;border-radius:50%;animation:pulse-ring 2s infinite}
+.sec-skills{margin-top:2.2rem}
+.sec-skill-title{font-family:var(--mono);font-size:.63rem;color:#f87171;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.65rem}
+.disclosure-box{margin-top:2.2rem;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:8px;padding:1.1rem 1.4rem;display:flex;gap:.9rem;align-items:flex-start}
+.disclosure-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.disclosure-text{font-family:var(--mono);font-size:.75rem;color:var(--text2);line-height:1.72}
+.disclosure-text strong{color:#f87171}
 
-/* ── CONTACT ── */
-.c-intro{color:var(--text2);font-size:.97rem;line-height:1.88;max-width:580px;margin-bottom:3rem}
-.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
-.c-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem 1.75rem;backdrop-filter:blur(16px);display:flex;align-items:center;gap:1.2rem;text-decoration:none;transition:all var(--tr)}
-.c-card:hover{border-color:rgba(0,229,160,.42);box-shadow:0 8px 36px rgba(0,229,160,.12);transform:translateY(-4px)}
-.c-icon{width:46px;height:46px;border-radius:10px;background:var(--glow);border:1px solid rgba(0,229,160,.3);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;transition:box-shadow var(--tr)}
-.c-card:hover .c-icon{box-shadow:0 0 18px var(--glow2);animation:neon-pulse 1.5s ease infinite}
-.c-label{font-family:var(--mono);font-size:.67rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
-.c-value{font-family:var(--disp);font-size:.88rem;font-weight:600;color:var(--text);word-break:break-all}
+/* -- ACHIEVEMENTS -- */
+.ach-bg{background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,20,.98) 100%);position:relative;overflow:hidden}
+.ach-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(245,158,11,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.section-label.gold{color:#fbbf24}
+.ach-intro{color:var(--text2);font-family:var(--mono);font-size:.85rem;line-height:1.88;max-width:620px;margin-bottom:2.8rem}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-bottom:2rem}
+.ach-card{background:rgba(14,14,26,.95);border:1px solid rgba(251,191,36,.12);border-radius:10px;padding:1.75rem;position:relative;overflow:hidden;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);cursor:default}
+.ach-card:hover{border-color:rgba(251,191,36,.38);box-shadow:0 10px 40px rgba(251,191,36,.08);transform:translateY(-4px)}
+.ach-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(251,191,36,.05) 0%,transparent 55%);opacity:0;transition:opacity var(--tr)}
+.ach-card:hover::before{opacity:1}
+.ach-card-top{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.ach-icon{width:42px;height:42px;border-radius:8px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ach-card-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:#fbbf24;text-transform:uppercase;margin-bottom:.25rem}
+.ach-card-title{font-family:var(--disp);font-size:1rem;font-weight:700;color:var(--text)}
+.ach-card-body{color:var(--text2);font-family:var(--mono);font-size:.8rem;line-height:1.75;margin-bottom:1.3rem}
+.ach-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.1rem}
+.ach-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;padding:.24rem .65rem;border-radius:4px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.18);color:#fbbf24}
+.ach-severity{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.63rem;color:#f87171;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);border-radius:4px;padding:.28rem .75rem;margin-right:.4rem}
+.ach-cvss{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.63rem;color:#fbbf24;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.18);border-radius:4px;padding:.28rem .75rem}
+.ach-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.7rem;color:#fbbf24;text-decoration:none;margin-top:1rem;padding:.45rem .9rem;border-radius:6px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18);transition:all var(--tr)}
+.ach-link:hover{background:rgba(251,191,36,.14);transform:translateY(-2px)}
+.ach-date{font-family:var(--mono);font-size:.63rem;color:var(--text2);letter-spacing:.06em;margin-top:.75rem}
+.ach-report-link{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.7rem;color:#f87171;text-decoration:none;margin-top:1rem;padding:.45rem 1rem;border-radius:6px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);transition:all var(--tr)}
+.ach-report-link:hover{background:rgba(239,68,68,.15);transform:translateY(-2px)}
 
-/* ── FOOTER ── */
-.footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,8vw,10rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:rgba(10,10,15,.7)}
-.footer-copy{font-family:var(--mono);font-size:.7rem;color:var(--text2);letter-spacing:.06em}
+/* -- PUBLICATIONS -- */
+.pub-bg{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.pub-bg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(245,158,11,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.015) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.section-label.cyan{color:var(--accent)}
+.pub-intro{color:var(--text2);font-family:var(--mono);font-size:.85rem;line-height:1.88;max-width:620px;margin-bottom:2.8rem}
+.pub-list{display:flex;flex-direction:column;gap:2rem}
+
+/* Paper Card */
+.pub-paper{position:relative;border-radius:10px;overflow:hidden;cursor:default;transition:transform var(--tr),box-shadow var(--tr)}
+.pub-paper:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(245,158,11,.1)}
+.pub-paper-glow{position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.1) 0%,transparent 70%);pointer-events:none}
+.pub-paper-inner{background:rgba(14,14,26,.97);border:1px solid rgba(245,158,11,.14);border-radius:10px;overflow:hidden}
+.pub-strip{height:2px;background:linear-gradient(90deg,var(--accent),var(--accent3),transparent)}
+.pub-body{padding:1.75rem}
+.pub-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.1rem}
+.pub-badge{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);font-size:1.3rem;flex-shrink:0}
+.pub-header-text{flex:1;min-width:0}
+.pub-type-pill{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:4px;padding:.2rem .65rem;margin-bottom:.5rem}
+.pub-type-pill::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);animation:pulse-ring 2s infinite}
+.pub-title2{font-family:var(--disp);font-size:1.05rem;font-weight:800;color:var(--text);line-height:1.4}
+.pub-meta-strip{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;padding:.75rem 0;border-top:1px solid rgba(245,158,11,.07);border-bottom:1px solid rgba(245,158,11,.07);margin-bottom:1rem}
+.pub-meta-item{display:flex;align-items:center;gap:.3rem;font-family:var(--mono);font-size:.63rem;color:var(--text2)}
+.pub-meta-item .pmi-label{color:var(--accent);letter-spacing:.07em;font-size:.57rem;opacity:.7}
+.pub-journal-name{color:var(--accent);font-weight:700;font-size:.7rem}
+.pub-authors2{font-family:var(--mono);font-size:.68rem;color:var(--text2);line-height:1.65;margin-bottom:1.2rem}
+.pub-authors2 .me{color:var(--accent);font-weight:700}
+.pub-links2{display:flex;flex-wrap:wrap;gap:.5rem}
+.pub-link2{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-decoration:none;padding:.46rem .95rem;border-radius:6px;transition:all .22s ease;cursor:pointer;pointer-events:all}
+.pub-link2:hover{transform:translateY(-2px)}
+.pub-link2-imrecs{color:#34d399;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.22)}
+.pub-link2-imrecs:hover{background:rgba(52,211,153,.15);box-shadow:0 4px 20px rgba(52,211,153,.18)}
+.pub-link2-semantic{color:#a78bfa;background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.22)}
+.pub-link2-semantic:hover{background:rgba(167,139,250,.15);box-shadow:0 4px 20px rgba(167,139,250,.18)}
+.pub-link2-rg{color:#38bdf8;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.22)}
+.pub-link2-rg:hover{background:rgba(56,189,248,.15);box-shadow:0 4px 20px rgba(56,189,248,.18)}
+.pub-link2-icon{font-size:.8rem;flex-shrink:0}
+.pub-link2-arrow{opacity:.6;transition:transform .18s,opacity .18s;font-size:.75rem}
+.pub-link2:hover .pub-link2-arrow{transform:translate(2px,-2px);opacity:1}
+
+/* -- CONTACT -- */
+.c-intro{color:var(--text2);font-family:var(--mono);font-size:.85rem;line-height:1.88;max-width:560px;margin-bottom:2.8rem}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.c-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;transition:all var(--tr)}
+.c-card:hover{border-color:rgba(245,158,11,.3);box-shadow:0 6px 28px rgba(245,158,11,.08);transform:translateY(-3px)}
+.c-icon{width:42px;height:42px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.c-label{font-family:var(--mono);font-size:.62rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+.c-value{font-family:var(--disp);font-size:.85rem;font-weight:600;color:var(--text);word-break:break-all}
+
+/* -- FOOTER -- */
+.footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem clamp(1.5rem,8vw,8rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-family:var(--mono);font-size:.68rem;color:var(--text2);letter-spacing:.04em}
 .footer-copy span{color:var(--accent)}
-.footer-back{font-family:var(--mono);font-size:.7rem;color:var(--text2);text-decoration:none;letter-spacing:.06em;transition:color var(--tr);display:flex;align-items:center;gap:.4rem}
+.footer-back{font-family:var(--mono);font-size:.68rem;color:var(--text2);text-decoration:none;letter-spacing:.04em;transition:color var(--tr)}
 .footer-back:hover{color:var(--accent)}
 
 /* ── HERO PILLS ── */
@@ -309,6 +366,7 @@ html.lenis, html.lenis body {
 
 /* responsive */
 @media(max-width:768px){
+  .reveal-left,.reveal-right{transform:translateY(28px)}
   .about-grid{grid-template-columns:1fr;gap:2.5rem}
   .nav-links{display:none}
   .hamburger{display:flex}
@@ -317,9 +375,45 @@ html.lenis, html.lenis body {
   .hero-orb-a{width:280px;height:280px;right:-50px}
   .hero-orb-b,.hero-orb-c{display:none}
   .timeline{padding-left:1.8rem}
+  .edu-card{grid-template-columns:1fr}
   .footer{flex-direction:column;text-align:center}
   .t-meta{flex-direction:column}
 }
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+/* ── 2026 EDITORIAL SYSTEM ─────────────────────────────────── */
+body::before{display:none}
+.hero > canvas,.hero-grid,.hero-orb,.sec-scanline{display:none!important}
+.navbar{background:rgba(17,19,21,.94)!important;backdrop-filter:blur(12px);border-color:var(--border)}
+.hero{background:var(--bg);border-bottom:1px solid var(--border)}
+.hero::after{content:'AUTOMATION / EMBEDDED / SECURITY';position:absolute;right:clamp(1.5rem,6vw,5rem);bottom:2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:#686d73;writing-mode:vertical-rl}
+.hero-badge{background:transparent;border:0;border-left:2px solid var(--accent);border-radius:0;padding:.15rem 0 .15rem .8rem}
+.hero-badge-dot{display:none}
+.hero-name{max-width:850px;letter-spacing:-.055em}
+.hero-tagline .cmd{color:var(--accent)}
+.hero-pill{background:transparent!important;border-color:var(--border)!important;border-radius:2px!important}
+.btn-primary,.btn-outline,.btn-red{border-radius:2px;box-shadow:none!important}
+.btn-primary:hover,.btn-outline:hover,.btn-red:hover{transform:translateY(-1px)}
+.section-label{color:var(--accent)}
+.section-title{letter-spacing:-.04em}
+.stat-card,.t-card,.p-card,.sec-card,.ach-card,.pub-paper,.c-card{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:3px!important;box-shadow:none!important}
+.stat-card:hover,.t-card:hover,.p-card:hover,.sec-card:hover,.ach-card:hover,.c-card:hover{transform:translateY(-2px)!important;border-color:rgba(196,122,68,.55)!important;box-shadow:none!important}
+.p-card::before,.p-card .shine,.p-glow,.sec-card::before,.ach-card::before,.pub-paper-glow{display:none!important}
+.p-icon{display:inline-flex;min-width:52px;height:28px;align-items:center;justify-content:center;padding:0 .55rem;border:1px solid var(--border);border-radius:2px;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.1em;color:var(--accent);background:transparent}
+.p-num{color:#777c82;opacity:1}
+.p-title{font-size:1.05rem;line-height:1.35}
+.p-desc{font-size:.79rem;line-height:1.75}
+.p-tag,.skill-tag,.cert-badge,.sec-tag{border-radius:2px!important;background:transparent!important;box-shadow:none!important}
+.sec-bg,.ach-bg,.pub-bg{background:var(--bg2)!important}
+.sec-bg::before,.ach-bg::before,.pub-bg::before{display:none!important}
+.music-btn{background:var(--bg2);border-color:var(--border);border-radius:3px;box-shadow:none}
+.music-btn:hover{box-shadow:none;transform:translateY(-1px)}
+.music-btn.playing{animation:none;border-color:var(--accent)}
+.music-overlay{display:none}
+@media(max-width:768px){.hero::after{display:none}.projects-grid{grid-template-columns:1fr}}
 `;
 
 /* ═══════════════════════════════════════ PARTICLE CANVAS ═══ */
@@ -440,17 +534,8 @@ function useReveal() {
 
 /* ═══════════════════════════════════════ TILT CARD ═══════════ */
 function TiltCard({ children, className, style, ...rest }) {
-  const ref = useRef(null);
-  const onMove = e => {
-    const rect = ref.current.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    ref.current.style.transform = `perspective(800px) rotateY(${x / 28}deg) rotateX(${-y / 28}deg) translateZ(6px)`;
-  };
-  const onLeave = () => { ref.current.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateZ(0)'; };
   return (
-    <div ref={ref} className={className} style={{ ...style, transition: 'transform .35s ease', willChange: 'transform' }}
-      onMouseMove={onMove} onMouseLeave={onLeave} {...rest}>
+    <div className={className} style={style} {...rest}>
       {children}
     </div>
   );
@@ -459,21 +544,40 @@ function TiltCard({ children, className, style, ...rest }) {
 /* ═══════════════════════════════════════ BACKGROUND MUSIC ════ */
 function BackgroundMusic() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef(null);
 
   useEffect(() => {
-    // Inisialisasi audio
-    audioRef.current = new Audio('musik.mp3');
-    audioRef.current.loop = true;
-    audioRef.current.volume = 0.5; // Set default volume
+    const audio = new Audio('./musik.mp3');
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.32;
+    audioRef.current = audio;
 
-    // Cleanup saat komponen unmount
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
+    const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
+    const removeUnlockListeners = () => unlockEvents.forEach(event =>
+      window.removeEventListener(event, startPlayback, true)
+    );
+    async function startPlayback(event) {
+      if (event?.target?.closest?.('.music-btn')) return;
+      if (!audio.paused) return;
+      try {
+        await audio.play();
+        setIsPlaying(true);
+        removeUnlockListeners();
+      } catch (error) {
+        setIsPlaying(false);
       }
+    }
+
+    // Browsers may block audible autoplay. In that case, the first genuine
+    // pointer, keyboard, or touch interaction starts the soundtrack.
+    startPlayback();
+    unlockEvents.forEach(event => window.addEventListener(event, startPlayback, { passive: true, capture: true }));
+
+    return () => {
+      removeUnlockListeners();
+      audio.pause();
+      audioRef.current = null;
     };
   }, []);
 
@@ -498,34 +602,16 @@ function BackgroundMusic() {
     } else {
       playMusic();
     }
-    setHasInteracted(true);
-  };
-
-  // Fungsi untuk menangani interaksi pertama di seluruh dokumen
-  const handleFirstInteraction = () => {
-    if (!hasInteracted) {
-      setHasInteracted(true);
-      playMusic();
-    }
   };
 
   return (
     <>
-      {/* Overlay transparan untuk menangkap klik pertama */}
-      {!hasInteracted && (
-        <div 
-          className="music-overlay" 
-          onClick={handleFirstInteraction}
-          title="Click anywhere to interact"
-        />
-      )}
-
       {/* Tombol kontrol musik */}
       <button 
         className={`music-btn ${isPlaying ? 'playing' : ''}`} 
         onClick={toggleMusic}
         aria-label={isPlaying ? "Pause background music" : "Play background music"}
-        title={isPlaying ? "Pause Music" : "Play Music"}
+        title={isPlaying ? "Pause soundtrack" : "Play soundtrack"}
       >
         {isPlaying ? (
           <div className="music-bars">
@@ -545,20 +631,62 @@ function BackgroundMusic() {
 
 /* ═══════════════════════════════════════ DATA ════════════════ */
 const skills = {
-  "Microcontrollers": ["Arduino Uno/Mega", "ESP32", "ESP8266"],
+  "Microcontrollers": ["Arduino Uno/Mega", "ESP32 / S3 / CAM / C3 SuperMini", "ESP8266", "Raspberry Pi"],
   "PLC Systems": ["PLC Siemens S7", "PLC Omron CP/CJ"],
   "IoT & Cloud": ["IoT Integration", "Telegram Bot API", "Google Sheets API", "Embedded WebServer"],
-  "Electrical": ["Control Panel Design", "Electrical Installation", "Troubleshooting", "K3L"],
-  "Software & Tools": ["VSCode", "Arduino IDE", "Antigravity AI", "R Studio", "Excel Advanced", "HMI/SCADA"],
+  "Electrical": ["Control Panel Design", "Electrical Installation", "Preventive & Corrective Maintenance", "Instrumentation Troubleshooting", "K3L"],
+  "Software & Tools": ["Hermes", "9Router", "VS Code", "Arduino IDE", "Antigravity AI", "R Studio", "Excel Advanced", "HMI/SCADA"],
 };
 
-const secSkills = ["Nmap", "SQL Injection", "Ncat", "ESP32 + CC1101", "RF 433MHz", "Signal Jamming", "Network Recon", "Port Scanning", "Packet Analysis"];
+const secSkills = ["Nmap", "Nuclei", "Censys", "Wireshark", "Burp Suite", "git-dumper", "ParamSpider", "SQL Injection", "Ncat", "ESP32 + CC1101", "RF 433MHz", "Signal Jamming", "Network Recon", "Port Scanning", "Packet Analysis", "Directory Enumeration", "Subdomain Recon"];
+
+const achievements = [
+  {
+    icon: "🛡️",
+    label: "Responsible Disclosure",
+    title: "Apache Solr Admin Panel Exposure — geoservices.co.id",
+    body: "Menemukan kerentanan KRITIS pada infrastruktur PT Geoservices. Apache Solr Admin Panel dapat diakses publik tanpa autentikasi di subdomain sfb.geoservices.co.id:8983, mengekspos konfigurasi sistem, logging panel, dan informasi server sensitif. ColdFusion 9 (EOL) terdeteksi sebagai platform.",
+    tags: ["Censys", "Nuclei", "Apache Solr", "ColdFusion 9", "Information Disclosure"],
+    severity: "CRITICAL",
+    cvss: "9.8 / 10.0",
+    date: "19 Mei 2026",
+    cve: "CVE-2019-0193, CVE-2021-27905",
+    target: "sfb.geoservices.co.id",
+    reportFile: "LAPORAN PENCAPAIAN/LAPORAN KERENTANAN KEAMANAN .pdf",
+    reportLabel: "📋 Laporan Kerentanan Keamanan (PDF)",
+  },
+  {
+    icon: "🏛️",
+    label: "Responsible Disclosure",
+    title: "Exposed .git & Database Backup — SPPD Pemkot Kendari",
+    body: "Menemukan kerentanan KRITIS pada sistem SPPD Pemerintah Kota Kendari (sppd.kendarikota.go.id). Direktori .git/ dan backup database (±131 MB) terekspos secara publik, berisi seluruh source code, data pegawai (NIP, jabatan), akun login, dan data Tanda Tangan Elektronik pejabat.",
+    tags: ["git-dumper", "ParamSpider", "Censys", "CodeIgniter", ".git Exposure", "Database Leak"],
+    severity: "CRITICAL",
+    cvss: "9.8 / 10.0",
+    date: "22 Mei 2026",
+    cve: "OWASP A05:2021, A02:2021",
+    target: "sppd.kendarikota.go.id",
+    reportFile: "LAPORAN PENCAPAIAN/Laporan_Responsible_Disclosure_SPPD_Kendari.pdf",
+    reportLabel: "📋 Laporan Responsible Disclosure SPPD Kendari (PDF)",
+  },
+];
 
 const experiences = [
   {
+    role: "Maintenance Technician",
+    company: "PT. Geoservices",
+    period: "2026 - 2027",
+    items: [
+      "Performed routine maintenance on industrial ovens, pulverising mills, air compressors, XRF (X-ray fluorescence) instruments, and related supporting equipment",
+      "Executed preventive and corrective maintenance across electrical, mechanical, and industrial equipment",
+      "Troubleshot equipment failures involving electrical systems, controls, and instrumentation",
+      "Performed inspection, testing, repair, and reliability maintenance to support operational continuity",
+    ],
+  },
+  {
     role: "Internship Engineer",
     company: "PT Pelabuhan Indonesia (Pelindo)",
-    period: "Okt 2024 � Mei 2025",
+    period: "Okt 2024 - Mei 2025",
     items: [
       "Maintenance & repair alat berat industri: RTG, Container Crane, Terminal Truck",
       "Troubleshooting electrical & control systems pada peralatan pelabuhan skala besar",
@@ -568,7 +696,7 @@ const experiences = [
   {
     role: "Academic & Freelance Projects",
     company: "Self-directed / Bisnis Mandiri",
-    period: "2024 � 2025",
+    period: "2024 - 2025",
     items: [
       "IoT monitoring & inventory system: ESP32, barcode scanner, Google Sheets, Telegram Bot",
       "Control panel design & electrical installation untuk automation prototype",
@@ -578,9 +706,14 @@ const experiences = [
 ];
 
 const projects = [
-  { number: "01", icon: "📦", title: "IoT Inventory Monitoring System", desc: "Sistem monitoring inventaris real-time berbasis ESP32 dengan barcode scanner. Data tersinkron otomatis ke Google Sheets dan notifikasi dikirim via Telegram Bot setiap ada perubahan stok.", tags: ["ESP32", "Barcode Scanner", "Google Sheets", "Telegram Bot", "WebServer"] },
-  { number: "02", icon: "⚡", title: "Industrial Control Panel Design", desc: "Perancangan & implementasi panel kontrol industri lengkap: PLC Siemens, full wiring diagram, power distribution, dan electrical installation hingga pengujian sistem otomasi.", tags: ["PLC Siemens", "Control Panel", "Wiring", "HMI", "Automation"] },
-  { number: "03", icon: "🖥️", title: "Automation Web Server Dashboard", desc: "Dashboard monitoring berbasis web di-host langsung di ESP8266. Live sensor data divisualisasikan tanpa server eksternal � semua embedded dalam mikrokontroler.", tags: ["ESP8266", "Embedded WebServer", "Live Sensor", "HTTP API", "Real-time"] },
+  { number: "01", icon: "IOT", title: "IoT Inventory Monitoring System", desc: "A real-time inventory platform built around ESP32 and barcode identification. Stock events are synchronized to Google Sheets and delivered through structured Telegram notifications.", tags: ["ESP32", "Barcode", "Google Sheets", "Telegram Bot", "Web Server"] },
+  { number: "02", icon: "PLC", title: "Industrial Control Panel Design", desc: "End-to-end industrial control panel engineering covering PLC integration, wiring documentation, power distribution, assembly, commissioning, and automation testing.", tags: ["Siemens PLC", "Control Panel", "Electrical Wiring", "HMI", "Automation"] },
+  { number: "03", icon: "WEB", title: "Embedded Automation Dashboard", desc: "A self-hosted monitoring dashboard running directly on an ESP8266, presenting live sensor telemetry and control endpoints without relying on an external server.", tags: ["ESP8266", "Embedded Web", "Telemetry", "HTTP API", "Real-time"] },
+  { number: "04", icon: "DOC", title: "Automated Document Production Pipeline", desc: "A specification-driven workflow for generating professional DOCX and PDF deliverables with reusable styles, structured sections, tables of contents, figures, appendices, and automated quality validation.", tags: ["DOCX", "PDF", "Document Automation", "Validation", "Python"] },
+  { number: "05", icon: "XLS", title: "Spreadsheet Reporting & Audit Suite", desc: "An automated Excel reporting system that builds formatted workbooks, applies formulas and data validation, produces management charts, and audits structural or calculation errors before delivery.", tags: ["Excel", "XLSX", "Data Validation", "Charts", "Reporting"] },
+  { number: "06", icon: "PPT", title: "Presentation Generation & QA Workflow", desc: "A structured presentation pipeline that converts content specifications into polished slide decks, checks text overflow and visual collisions, and applies consistent typography, layouts, and transitions.", tags: ["PowerPoint", "PPTX", "Layout QA", "Transitions", "Automation"] },
+  { number: "07", icon: "CARE", title: "DUDUNG AI — Puskesmas Dungingi Care Assistant", desc: "A local-first TB care support prototype for Puskesmas Dungingi, combining WhatsApp check-ins and medication reminders with AI-assisted complaint screening, a governed local RAG knowledge base, staff escalation, dashboards, and auditable care workflows.", tags: ["FastAPI", "WhatsApp", "9Router", "Local RAG", "SQLite", "APScheduler"] },
+  { number: "08", icon: "FORM", title: "Custom Data Google Forms Automation", desc: "A React and FastAPI automation suite that scans public Google Form structures, maps customized Excel data and respondent distributions to supported fields, previews deterministic submissions, and executes monitored Selenium batches for authorized data-entry workflows.", tags: ["React", "FastAPI", "Selenium", "Google Forms", "Excel Mapping", "Faker"] },
 ];
 
 const secFindings = [
@@ -588,17 +721,36 @@ const secFindings = [
     icon: "📡",
     label: "RF / Wireless Security",
     title: "Keyless Remote Signal Jamming",
-    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 � menyebabkan remote tidak berfungsi dan sistem kunci tidak merespons.",
+    body: "Menemukan celah keamanan pada sistem remote keyless sepeda motor dan mobil. Frekuensi komunikasi 433MHz tidak terproteksi secara kriptografis, sehingga sinyal dapat dijamming menggunakan modul ESP32 + CC1101 - menyebabkan remote tidak berfungsi dan sistem kunci tidak merespons.",
     tags: ["ESP32 + CC1101", "433MHz RF", "Signal Jamming", "Keyless Entry", "Physical Layer"],
     status: "Research Finding",
   },
   {
     icon: "🔐",
     label: "Web / Network Security",
-    title: "Database Port Exposure � uho.ac.id",
+    title: "Database Port Exposure — uho.ac.id",
     body: "Menemukan exposed database port dan potensi SQL Injection pada infrastruktur web uho.ac.id melalui proses reconnaissance menggunakan Nmap, pengujian query injection, dan validasi dengan Ncat. Temuan ini bersifat responsible disclosure.",
     tags: ["Nmap", "SQL Injection", "Ncat", "Port Scanning", "Network Recon"],
     status: "Responsible Disclosure",
+  },
+];
+
+const publications = [
+  {
+    icon: "📄",
+    type: "Journal Article",
+    title: "ESP32-Based Inventory Tracker for Goods Recording with Barcode Identification",
+    journal: "Research in Education, Technology, and Multiculture (RIETM)",
+    volume: "Vol. 5, Issue 3, pp. 208-221",
+    issn: "ISSN 3025-6763",
+    date: "July 2026",
+    authors: ["Sitti Wetenriajeng Sidehabi", "Wahidah", "St. Nurhayati Jabir", "Muh Rizal Wahyudin", "Muhammad Fauzan Suharman"],
+    institution: "Politeknik ATI Makassar",
+    links: [
+      { label: "📖 IMRECS Journal", href: "https://imrecsjournal.com/journals/index.php/rietm/article/view/386/159" },
+      { label: "🔬 Semantic Scholar", href: "https://www.semanticscholar.org/paper/IoT-Based-Barcode-Scanning-System-for-Production-NeroI-Kamil/245ca0c2e5dc0e7bb206d7838ff93e5a028a2870" },
+      { label: "🧬 ResearchGate", href: "https://www.researchgate.net/scientific-contributions/Muhammad-Fauzan-Suharman-2361626182" },
+    ],
   },
 ];
 
@@ -612,8 +764,11 @@ const contacts = [
 const navLinks = [
   { href: "#about", label: "about" },
   { href: "#experience", label: "experience" },
+  { href: "#education", label: "education" },
   { href: "#projects", label: "projects" },
   { href: "#security", label: "security" },
+  { href: "#achievements", label: "achievements" },
+  { href: "#publications", label: "publications" },
   { href: "#contact", label: "contact" },
 ];
 
@@ -687,7 +842,7 @@ function Portfolio() {
       {/* ── NAVBAR ── */}
       <nav className="navbar" style={{ background: scrolled ? 'rgba(10,10,15,.97)' : 'rgba(10,10,15,.7)' }}>
         <a href="#hero" className="nav-logo">
-          <span className="nav-logo-bracket">[</span>MFS<span className="nav-logo-bracket">]</span>
+          MFS<span>.</span>
         </a>
         <ul className="nav-links">
           {navLinks.map(l => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
@@ -704,33 +859,29 @@ function Portfolio() {
 
       {/* ── HERO ── */}
       <section id="hero" className="hero">
-        <ParticleCanvas />
-        <div className="hero-grid" />
-        <div className="hero-orb hero-orb-a" />
-        <div className="hero-orb hero-orb-b" />
-        <div className="hero-orb hero-orb-c" />
         <div className="hero-inner">
           <div className="hero-badge"><span className="hero-badge-dot" /> Available for Opportunities</div>
           <h1 className="hero-name">
-            <span className="glitch-wrapper" data-text="Muhammad">Muhammad</span><br />
-            <span className="highlight">Fauzan</span> Suharman
+            Muhammad<br />
+            <span style={{color:'var(--accent)'}}>Fauzan</span> Suharman
           </h1>
           <p className="hero-tagline">
             <span className="cmd">$</span>{typed}<span className="cursor">_</span>
           </p>
           <p className="hero-desc">
-            D3 Teknik Otomasi Sistem Permesinan � Politeknik ATI Makassar � GPA 3.52/4.0.
-            Berpengalaman dalam PLC, IoT integration, embedded systems, dan security research.
+            D3 Teknik Otomasi Sistem Permesinan | Politeknik ATI Makassar | GPA 3.52/4.0.
+            Berpengalaman dalam industrial maintenance, PLC, IoT integration, embedded systems, dan security research.
           </p>
           <div className="hero-cta">
-            <a href="#contact" className="btn-primary">↗ Hire Me</a>
+            <a href="#contact" className="btn-primary">Hire Me</a>
             <a href="#projects" className="btn-outline">View Projects</a>
+            <a href="./CV_Muhammad_Fauzan_Suharman.pdf" className="btn-outline" download>Download CV</a>
             <a href="#security" className="btn-red">🔐 Security Research</a>
           </div>
           <div className="hero-pills">
             {[
               { icon: "📍", text: "Kendari, Sulawesi Tenggara" },
-              { icon: "🎓", text: "D3 Otomasi � ATI Makassar" },
+              { icon: "🎓", text: "D3 Otomasi · ATI Makassar" },
               { icon: "🏆", text: "BNSP Certified" },
               { icon: "🔐", text: "Ethical Pentester" },
             ].map(p => (
@@ -745,19 +896,20 @@ function Portfolio() {
         <div id="about" className="sw">
           <div className="reveal">
             <p className="section-label">about me</p>
-            <h2 className="section-title">Engineer � Builder � Problem Solver</h2>
+            <h2 className="section-title">Engineer. Builder. Problem Solver.</h2>
           </div>
           <div className="about-grid">
             <div className="about-text reveal-left">
               <p>Lulusan D3 Teknik Otomasi Sistem Permesinan dari Politeknik ATI Makassar dengan IPK 3.52/4.0. Fondasi kuat dalam electrical systems, control panel design, dan programmable logic controllers.</p>
-              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance &amp; troubleshooting alat berat: RTG, Container Crane, Terminal Truck � serta pengujian sistem otomasi industri.</p>
-              <p>Selain automation, aktif di ranah security research � menemukan vulnerabilitas pada sistem RF keyless dan web infrastructure, dengan pendekatan ethical &amp; responsible disclosure.</p>
+              <p>Selama internship di PT Pelabuhan Indonesia, terlibat langsung dalam maintenance &amp; troubleshooting alat berat: RTG, Container Crane, Terminal Truck — serta pengujian sistem otomasi industri.</p>
+              <p>Sebagai Maintenance Technician di PT. Geoservices, menangani preventive dan corrective maintenance, inspeksi, pengujian, serta troubleshooting sistem kelistrikan, kontrol, dan instrumentasi pada oven industri, pulverising mills, air compressor, XRF, dan peralatan pendukung.</p>
+              <p>Selain automation, aktif di ranah security research — menemukan vulnerabilitas pada sistem RF keyless dan web infrastructure, dengan pendekatan ethical &amp; responsible disclosure.</p>
               <div className="about-stats">
                 {[
                   { target: "352", suffix: "", raw: "3.52", label: "GPA / 4.0" },
                   { target: "7", suffix: "+", label: "Months Internship" },
                   { target: "10", suffix: "+", label: "IoT Projects" },
-                  { target: "2", suffix: "", label: "Certifications" },
+                  { target: "4", suffix: "", label: "Security Findings" },
                 ].map(s => (
                   <div className="stat-card" key={s.label}>
                     {s.raw
@@ -791,7 +943,7 @@ function Portfolio() {
       </div>
 
       {/* ── EXPERIENCE ── */}
-      <div style={{ background: 'linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)' }}>
+      <div style={{ background: 'var(--bg2)' }}>
         <div id="experience" className="sw">
           <div className="reveal">
             <p className="section-label">experience</p>
@@ -810,6 +962,27 @@ function Portfolio() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ── EDUCATION ── */}
+      <div style={{ background: 'var(--bg)' }}>
+        <div id="education" className="sw">
+          <div className="reveal">
+            <p className="section-label">education</p>
+            <h2 className="section-title">Academic Foundation</h2>
+          </div>
+          <div className="edu-card reveal">
+            <div className="edu-mark">D3</div>
+            <div>
+              <div className="edu-degree">Teknik Otomasi Sistem Permesinan</div>
+              <div className="edu-school">Politeknik ATI Makassar</div>
+              <div className="edu-meta">
+                <span>GPA 3.52 / 4.00</span>
+                <span>Industrial automation and machine systems</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -849,7 +1022,7 @@ function Portfolio() {
           </div>
           <p className="sec-intro reveal">
             Di luar automation engineering, saya aktif melakukan security research pada sistem embedded dan infrastruktur web.
-            Semua temuan dilakukan secara etis � tidak untuk tujuan eksploitasi � dan dilaporkan melalui channel responsible disclosure.
+            Semua temuan dilakukan secara etis — tidak untuk tujuan eksploitasi — dan dilaporkan melalui channel responsible disclosure.
           </p>
           <div className="sec-grid">
             {secFindings.map((f, i) => (
@@ -878,14 +1051,156 @@ function Portfolio() {
           <div className="disclosure-box reveal">
             <span className="disclosure-icon">⚠️</span>
             <div className="disclosure-text">
-              <strong>Disclaimer � Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait untuk perbaikan.
+              <strong>Disclaimer — Ethical &amp; Responsible Disclosure:</strong> Semua security research dilakukan dalam konteks etis sebagai upaya meningkatkan keamanan sistem. Tidak ada data yang dieksfiltrasi, tidak ada sistem yang dirusak. Temuan telah/akan dilaporkan ke pihak terkait untuk perbaikan.
             </div>
           </div>
         </div>
       </div>
 
+      {/* ── ACHIEVEMENTS ── */}
+      <div id="achievements" className="ach-bg">
+        <div className="sw">
+          <div className="reveal">
+            <p className="section-label gold">achievements</p>
+            <h2 className="section-title">
+              Security <span style={{ color: '#ffd700' }}>Achievements</span>
+            </h2>
+          </div>
+          <p className="ach-intro reveal">
+            Laporan kerentanan keamanan yang telah saya temukan dan laporkan melalui responsible disclosure.
+            Setiap temuan didokumentasikan secara profesional dan dilaporkan ke pihak berwenang.
+          </p>
+          <div className="ach-grid">
+            {achievements.map((a, i) => (
+              <TiltCard className="ach-card reveal" key={i} data-delay={i * 120}>
+                <div className="ach-card-top">
+                  <div className="ach-icon">{a.icon}</div>
+                  <div>
+                    <div className="ach-card-label">{a.label}</div>
+                    <div className="ach-card-title">{a.title}</div>
+                  </div>
+                </div>
+                <p className="ach-card-body">{a.body}</p>
+                <div className="ach-tags">{a.tags.map(t => <span className="ach-tag" key={t}>{t}</span>)}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem', alignItems: 'center' }}>
+                  <span className="ach-severity">! {a.severity}</span>
+                  <span className="ach-cvss">CVSS: {a.cvss}</span>
+                </div>
+                <div className="ach-date">Target: {a.target} | {a.date}</div>
+                <div style={{ fontSize: '.72rem', fontFamily: 'var(--mono)', color: 'var(--text2)', marginTop: '.5rem' }}>CVE/Ref: {a.cve}</div>
+                <a href={a.reportFile} className="ach-report-link" target="_blank" rel="noopener noreferrer">
+                  {a.reportLabel}
+                </a>
+              </TiltCard>
+            ))}
+          </div>
+          <div className="disclosure-box reveal" style={{ borderColor: 'rgba(255,215,0,.2)', background: 'rgba(255,215,0,.04)' }}>
+            <span className="disclosure-icon">📋</span>
+            <div className="disclosure-text">
+              <strong style={{ color: '#ffd700' }}>Dokumentasi Lengkap:</strong> Semua temuan didokumentasikan dalam laporan profesional dan dilaporkan melalui responsible disclosure. Laporan mencakup metodologi, bukti (PoC), analisis risiko, dan rekomendasi remediasi.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── PUBLICATIONS ── */}
+      <div id="publications" className="pub-bg">
+        <div className="sw">
+          <div className="reveal">
+            <p className="section-label cyan">publications</p>
+            <h2 className="section-title">
+              Academic <span style={{ color: 'var(--accent3)' }}>Publications</span>
+            </h2>
+          </div>
+          <p className="pub-intro reveal">
+            Hasil riset akademik yang telah dipublikasikan di jurnal ilmiah terakreditasi.
+          </p>
+          <div className="pub-list">
+            {publications.map((pub, i) => (
+              <div className="pub-paper reveal" key={i} data-delay={i * 120}>
+                <div className="pub-paper-inner">
+                  <div className="pub-strip" />
+                  <div className="pub-body">
+
+                    {/* header */}
+                    <div className="pub-header">
+                      <div className="pub-badge">{pub.icon}</div>
+                      <div className="pub-header-text">
+                        <div className="pub-type-pill">{pub.type.toUpperCase()}</div>
+                        <div className="pub-title2">{pub.title}</div>
+                      </div>
+                    </div>
+
+                    {/* meta strip */}
+                    <div className="pub-meta-strip">
+                      <div className="pub-meta-item">
+                        <span className="pmi-label">JOURNAL</span>
+                        <span className="pub-journal-name">{pub.journal}</span>
+                      </div>
+                      <div className="pub-meta-item">
+                        <span className="pmi-label">VOL</span>
+                        <span>{pub.volume}</span>
+                      </div>
+                      <div className="pub-meta-item">
+                        <span className="pmi-label">ISSN</span>
+                        <span>{pub.issn}</span>
+                      </div>
+                      <div className="pub-meta-item">
+                        <span className="pmi-label">DATE</span>
+                        <span>{pub.date}</span>
+                      </div>
+                      <div className="pub-meta-item">
+                        <span className="pmi-label">INST</span>
+                        <span>{pub.institution}</span>
+                      </div>
+                    </div>
+
+                    {/* authors */}
+                    <div className="pub-authors2">
+                      {pub.authors.map((a, j) => (
+                        <span key={j}>
+                          {a === "Muhammad Fauzan Suharman"
+                            ? <span className="me">{a}</span>
+                            : a}
+                          {j < pub.authors.length - 1 ? ", " : ""}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* link buttons */}
+                    <div className="pub-links2">
+                      {pub.links.map((link, k) => {
+                        const cls = k === 0 ? 'pub-link2-imrecs' : k === 1 ? 'pub-link2-semantic' : 'pub-link2-rg';
+                        const icons = ['📖','🔬','🧬'];
+                        const labels = ['IMRECS Journal','Semantic Scholar','ResearchGate'];
+                        return (
+                          <a
+                            key={k}
+                            href={link.href}
+                            className={`pub-link2 ${cls}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={e => e.stopPropagation()}
+                          >
+                            <span className="pub-link2-icon">{icons[k]}</span>
+                            {labels[k]}
+                            <span className="pub-link2-arrow">↗</span>
+                          </a>
+                        );
+                      })}
+                    </div>
+
+                  </div>
+                </div>
+                <div className="pub-paper-glow" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* ── CONTACT ── */}
-      <div style={{ background: 'linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)' }}>
+      <div style={{ background: 'var(--bg2)' }}>
         <div id="contact" className="sw">
           <div className="reveal">
             <p className="section-label">contact</p>
@@ -907,8 +1222,8 @@ function Portfolio() {
 
       {/* ── FOOTER ── */}
       <footer className="footer">
-        <p className="footer-copy">� 2025 <span>Muhammad Fauzan Suharman</span> � Automation &amp; Security Engineer</p>
-        <a href="#hero" className="footer-back">↑ back to top</a>
+        <p className="footer-copy">&copy; 2026 <span>Muhammad Fauzan Suharman</span> — Automation &amp; Security Engineer</p>
+        <a href="#hero" className="footer-back">^ back to top</a>
       </footer>
     </>
   );
